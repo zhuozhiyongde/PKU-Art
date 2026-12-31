@@ -1,0 +1,58 @@
+/* Blackboard 的说明、提交栏与题目正文分别设置了背景色。 */
+:root.pku-art-dark
+    #content
+    :is(
+        #containerdiv,
+        #dataCollectionContainer,
+        #step1,
+        .steptitle,
+        .stepcontent,
+        .submitStepTop,
+        .submitStepBottom,
+        .taskbuttondiv_wrapper,
+        .contentList > li,
+        .details,
+        .questionDiv,
+        .questionText,
+        .answer,
+        .answers,
+        .vtbegenerated,
+        .field,
+        .label,
+        .receipt,
+        .errorMessage
+    ) {
+    background: var(--c-card) !important;
+    color: var(--c-text) !important;
+    border-color: var(--c-border) !important;
+}
+
+:root.pku-art-dark
+    #content
+    :is(.taskbuttonhelp, .steptitle, .vtbegenerated, .questionDiv, .answer, .errorMessage)
+    :is(p, span, font, label, strong, b, li, div, pre, td, th),
+:root.pku-art-dark #content .taskbuttonhelp {
+    color: var(--c-text) !important;
+}
+
+:root.pku-art-dark
+    #content
+    :is(.vtbegenerated, .questionText, .answer)
+    :is(span, p, font, div, li)[style*='background'] {
+    background-color: transparent !important;
+}
+
+:root.pku-art-dark #content :is(.questionDiv, .vtbegenerated, .answer) img {
+    background-color: white;
+    color: #15171b !important;
+}
+
+:root.pku-art-dark #bottom_submitButtonRow .button-2 {
+    background: var(--c-card) !important;
+    color: var(--c-text) !important;
+    border: 1px solid var(--c-border) !important;
+}
+
+:root.pku-art-dark #bottom_submitButtonRow .button-2:hover {
+    background: var(--c-hover) !important;
+}
