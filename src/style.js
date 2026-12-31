@@ -23,6 +23,7 @@ import courseAssignmentUploadStyles from './css/courseAssignmentUpload.css?inlin
 import courseGlobalPageStyles from './css/courseGlobalPage.css?inline';
 import courseGlobalAnnouncementStyles from './css/courseGlobalAnnouncement.css?inline';
 import courseVideoPlayStyles from './css/courseVideoPlay.css?inline';
+import courseAssessmentStyles from './css/courseAssessment.css?inline';
 import courseVideoPlayFrameStyles from './css/courseVideoPlayFrame.css?inline';
 import courseTaskStyles from './css/courseTask.css?inline';
 import courseDiscussionStyles from './css/courseDiscussion.css?inline';
@@ -63,6 +64,12 @@ const globalStyleScopes = [
 ];
 
 const styleRules = [
+    {
+        patterns: [/^https:\/\/course\.pku\.edu\.cn\/webapps\/assessment\/(?:take|review)\//],
+        excludePatterns: [],
+        styleContent: courseAssessmentStyles,
+        fileName: 'courseAssessment.css',
+    },
     {
         patterns: globalStyleScopes,
         excludePatterns: [],
