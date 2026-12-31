@@ -514,7 +514,30 @@ async function createHlsOutput(fileName) {
     };
 }
 
+// Apply a constant offset per PID at segment boundaries, preserving internal gaps.
+function alignTsContinuity(chunk, counters) {
+    const bytes = new Uint8Array(chunk);
+    if (bytes.length % 188 || bytes[0] !== 0x47) return;
+    const shifts = new Map();
+    for (let i = 0; i < bytes.length; i += 188) {
+        if (bytes[i] !== 0x47) throw Error('视频分片同步字节缺失');
+        const pid = ((bytes[i + 1] & 31) << 8) | bytes[i + 2];
+        if (pid === 8191) continue;
+        const header = bytes[i + 3];
+        const count = header & 15;
+        if (!shifts.has(pid)) {
+            const advance = header & 16 ? 1 : 0;
+            const shift = counters.has(pid) ? counters.get(pid) + advance - count : 0;
+            shifts.set(pid, shift);
+        }
+        const next = (count + shifts.get(pid)) & 15;
+        bytes[i + 3] = (header & 240) | next;
+        counters.set(pid, next);
+    }
+}
+
 async function downloadHlsVideo({ playlistUrl, fileName, signal, onProgress }) {
+    const counters = new Map();
     const output = await createHlsOutput(fileName);
     let outputClosed = false;
     const requestController = new AbortController();
@@ -637,6 +660,7 @@ async function downloadHlsVideo({ playlistUrl, fileName, signal, onProgress }) {
             }
             segmentDownloads[index] = null;
 
+            alignTsContinuity(chunk, counters);
             await output.write(chunk);
             downloadedBytes += chunk.byteLength;
             completedSegments += 1;
