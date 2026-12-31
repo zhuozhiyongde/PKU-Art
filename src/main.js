@@ -1,3 +1,4 @@
+import initializeCourseVideoSeek from './courseVideoSeek.js';
 import applyStylesForCurrentPage from './style.js';
 import { initializeThemeManager, initializeThemeToggleButton } from './theme.js';
 import {
@@ -27,6 +28,7 @@ ensureSidebarVisible();
 overrideSiteIcons();
 removeCourseSerialNumbers();
 initializeDirectDownload();
+initializeCourseVideoSeek();
 redirectGlobalMoreLink();
 enableDirectOpenLinks();
 manageElectiveCourseQueryForm();
