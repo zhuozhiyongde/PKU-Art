@@ -1,0 +1,214 @@
+#content:has(#dataCollectionContainer #stepcontent1) {
+    --ink: #192637;
+    --muted: #506078;
+    --line: #dce3ec;
+    --panel: #fff;
+    --foot: #f6f8fc;
+    --accent: #315fd0;
+    width: min(960px, calc(100% - 48px)) !important;
+    margin: 26px auto !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+:root.pku-art-dark #content:has(#dataCollectionContainer #stepcontent1) {
+    --ink: #e6ebf5;
+    --muted: #acb8cd;
+    --line: #2c3545;
+    --panel: #121722;
+    --foot: #171e2b;
+    --accent: #82adff;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #pageTitleDiv,
+#content:has(#dataCollectionContainer #stepcontent1) #pageTitleBar,
+#content:has(#dataCollectionContainer #stepcontent1) #pageTitleHeader,
+#content:has(#dataCollectionContainer #stepcontent1) #containerdiv {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    position: static !important;
+    float: none !important;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #pageTitleHeader {
+    display: block !important;
+    padding: 0 0 20px 2px !important;
+    text-align: left;
+    line-height: 1.45;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #pageTitleText {
+    color: var(--ink) !important;
+    font-size: 24px !important;
+    line-height: 1.45 !important;
+    font-weight: 650 !important;
+    white-space: normal !important;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--panel) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 15px !important;
+
+    box-shadow: 0 8px 26px #0000000a !important;
+    font-size: 16px;
+    line-height: 1.7;
+}
+#content:has(#dataCollectionContainer #stepcontent1)
+    #dataCollectionContainer
+    :is(
+        .submitStepTop,
+        #step1,
+        #steptitle1,
+        .stepcontent,
+        ol,
+        li,
+        .label,
+        .field,
+        .taskbuttonhelp,
+        .taskbuttondiv_wrapper,
+        .taskbuttondiv
+    ) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: var(--ink) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    float: none !important;
+    text-shadow: none !important;
+    box-sizing: border-box;
+    line-height: 1.7 !important;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer .submitStepTop:empty {
+    display: none !important;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer #step1 {
+    padding: 25px 32px 26px !important;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer #steptitle1 {
+    display: flex;
+    align-items: center;
+    font-size: 18px !important;
+    font-weight: 600;
+    gap: 10px;
+    margin-bottom: 8px !important;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #steptitle1:before {
+    content: '';
+    width: 4px;
+    height: 18px;
+    border-radius: 4px;
+    background: var(--accent);
+}
+#content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer #stepcontent1 {
+    color: var(--muted) !important;
+    font-size: 15px !important;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer #stepcontent1 ol {
+    list-style: none;
+    margin: 0 0 16px !important;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer #stepcontent1 li {
+    display: grid !important;
+    grid-template-columns: minmax(110px, 19%) 1fr;
+    padding: 14px 0 !important;
+    border-bottom: 1px solid var(--line) !important;
+    gap: 4px 16px;
+    align-items: baseline;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer #stepcontent1 li::before,
+#content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer #stepcontent1 li::after {
+    content: none !important;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer #stepcontent1 :is(.label, .field) {
+    position: static !important;
+    font-size: 16px !important;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer #stepcontent1 .label {
+    color: var(--muted) !important;
+    font-weight: 500;
+}
+
+#content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer .submitStepBottom {
+    background: var(--foot) !important;
+    border: 0 !important;
+    border-top: 1px solid var(--line) !important;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 19px 32px !important;
+    gap: 16px;
+    margin: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer .taskbuttonhelp {
+    font-style: normal !important;
+    font-size: 14px !important;
+    color: var(--muted) !important;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer .taskbuttondiv_wrapper {
+    margin-left: auto !important;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #bottom_submitButtonRow {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #bottom_submitButtonRow input {
+    background: var(--panel) !important;
+    border: 1px solid var(--line) !important;
+    color: var(--ink) !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    min-width: 92px !important;
+    min-height: 41px !important;
+    margin: 0 !important;
+    padding: 8px 20px !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    cursor: pointer;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #bottom_submitButtonRow .button-1 {
+    color: white !important;
+    background: #3266d5 !important;
+    border-color: transparent !important;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #bottom_submitButtonRow input:hover:enabled {
+    border-color: var(--accent) !important;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #bottom_submitButtonRow .button-1:hover:enabled {
+    background: #2556bd !important;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #bottom_submitButtonRow input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+#content:has(#dataCollectionContainer #stepcontent1) #bottom_submitButtonRow input:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+@media (max-width: 780px) {
+    #content:has(#dataCollectionContainer #stepcontent1) {
+        width: calc(100% - 20px) !important;
+    }
+    #content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer #stepcontent1 li {
+        grid-template-columns: 1fr;
+    }
+    #content:has(#dataCollectionContainer #stepcontent1) #dataCollectionContainer :is(#step1, .submitStepBottom) {
+        padding: 18px !important;
+    }
+}

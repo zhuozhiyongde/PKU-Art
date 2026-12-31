@@ -24,6 +24,7 @@ import courseGlobalPageStyles from './css/courseGlobalPage.css?inline';
 import courseGlobalAnnouncementStyles from './css/courseGlobalAnnouncement.css?inline';
 import courseVideoPlayStyles from './css/courseVideoPlay.css?inline';
 import courseVideoPlayFrameStyles from './css/courseVideoPlayFrame.css?inline';
+import courseAssessmentLaunchStyles from './css/courseAssessmentLaunch.css?inline';
 import courseTaskStyles from './css/courseTask.css?inline';
 import courseDiscussionStyles from './css/courseDiscussion.css?inline';
 import courseExternalLinkStyles from './css/courseExternalLink.css?inline';
@@ -230,6 +231,12 @@ const styleRules = [
         excludePatterns: [],
         styleContent: courseVideoPlayFrameStyles,
         fileName: 'courseVideoPlayFrame.css',
+    },
+    {
+        patterns: [/^https:\/\/course\.pku\.edu\.cn\/webapps\/assessment\/take\/launchAssessment\.jsp(?:[?#]|$)/],
+        excludePatterns: [],
+        styleContent: courseAssessmentLaunchStyles,
+        fileName: 'courseAssessmentLaunch.css',
     },
     {
         patterns: [/^https:\/\/course\.pku\.edu\.cn\/webapps\/\S*taskView\S*$/],
