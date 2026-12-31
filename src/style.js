@@ -8,6 +8,7 @@ import courseAnnouncementStyles from './css/courseAnnouncement.css?inline';
 import courseTeachingStaffListStyles from './css/courseTeachingStaffList.css?inline';
 import courseClassinStyles from './css/courseClassin.css?inline';
 import courseBlankPageStyles from './css/courseBlankPage.css?inline';
+import courseReplayLayoutStyles from './css/courseReplayLayout.css?inline';
 import courseVideolistStyles from './css/courseVideolist.css?inline';
 import courseOtherStyles from './css/courseOther.css?inline';
 import courseClassGradeStyles from './css/courseClassGrade.css?inline';
@@ -129,7 +130,7 @@ const styleRules = [
     {
         patterns: [/^https:\/\/course\.pku\.edu\.cn\/webapps\S*videoList\S*$/],
         excludePatterns: [],
-        styleContent: courseVideolistStyles,
+        styleContent: [courseVideolistStyles, courseReplayLayoutStyles].join('\n'),
         fileName: 'courseVideolist.css',
     },
     {
