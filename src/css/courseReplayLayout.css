@@ -1,0 +1,241 @@
+#listContainer {
+    --art-blue: #265ed2;
+    --art-line: color-mix(in srgb, var(--c-text) 16%, transparent);
+    --art-wash: color-mix(in srgb, var(--art-blue) 12%, var(--c-card));
+    --art-tint: color-mix(in srgb, var(--c-text) 4%, var(--c-card));
+    border-radius: 13px;
+    padding: 0;
+    overflow-x: auto;
+    font-variant-numeric: tabular-nums;
+}
+.pku-art-dark #listContainer {
+    --art-blue: #89b6ff;
+}
+#art-replays {
+    padding: 18px 24px;
+    gap: 10px;
+    background: var(--art-tint);
+    border-bottom: 1px solid var(--art-line);
+}
+#art-replays button,
+#listContainer_databody .art-direct {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 35px;
+    padding: 0 15px;
+    border: 1px solid var(--c-border);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    transition:
+        background-color 0.15s,
+        border-color 0.15s;
+}
+#art-replays button:hover:enabled {
+    border-color: var(--art-blue);
+    color: var(--art-blue);
+    background: var(--art-wash);
+}
+#art-replays button:nth-child(3) {
+    background: transparent;
+    border-color: transparent;
+}
+#art-replays button:nth-child(4) {
+    margin-left: auto;
+    min-width: 142px;
+    background: #3067d7;
+    border-color: transparent;
+    color: white;
+    font-weight: 600;
+}
+#art-replays button:nth-child(4):enabled:hover {
+    background: #2356bb;
+    color: white;
+}
+#art-replays button:nth-child(4):disabled {
+    background: var(--art-wash);
+    color: var(--art-blue);
+    opacity: 0.75;
+}
+#art-replays output:empty,
+.art-status:empty {
+    display: none;
+}
+#art-replays output:not(:empty) {
+    width: 100%;
+    font-size: 13px;
+    text-align: right;
+}
+#listContainer_datatable {
+    table-layout: fixed;
+    padding: 0;
+    border-spacing: 0;
+    border-collapse: collapse;
+    width: 100%;
+}
+#listContainer #listContainer_datatable :is(th, td) {
+    padding: 12px 18px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--art-line) !important;
+    border-radius: 0 !important;
+    vertical-align: middle;
+    text-align: left;
+    box-sizing: border-box;
+    font-size: 15px;
+    line-height: 22px;
+    height: 60px;
+    overflow-wrap: anywhere;
+}
+#listContainer #listContainer_datatable thead th {
+    height: 44px;
+    padding-block: 9px !important;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--c-text);
+}
+#listContainer_datatable thead th:nth-child(1) {
+    width: 35% !important;
+}
+#listContainer_datatable thead th:nth-child(2) {
+    width: 28% !important;
+}
+#listContainer_datatable thead th:nth-child(3) {
+    width: 15% !important;
+}
+#listContainer_datatable thead th:nth-child(4) {
+    width: 22% !important;
+}
+#listContainer #listContainer_datatable tr > :last-child {
+    text-align: center;
+}
+#listContainer #listContainer_datatable tr > :first-child {
+    padding-left: 24px !important;
+}
+#listContainer #listContainer_databody tr {
+    background: var(--c-card);
+    transition: background-color 0.12s;
+}
+#listContainer #listContainer_databody tr:nth-child(even) {
+    background: var(--art-tint);
+}
+#listContainer #listContainer_databody tr:hover {
+    background: color-mix(in srgb, var(--art-blue) 7%, var(--c-card));
+}
+#listContainer #listContainer_databody tr:has(.art-pick:checked) {
+    background: var(--art-wash);
+}
+#listContainer_databody tr:has(.art-pick:checked) > th {
+    box-shadow: inset 3px 0 var(--art-blue);
+}
+#listContainer_datatable label.art-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    width: 34px;
+    height: 34px;
+    margin: -3px 8px -3px -7px;
+    padding: 0;
+    cursor: pointer;
+}
+#listContainer_datatable label.art-check input {
+    appearance: none !important;
+    display: grid !important;
+    place-content: center;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 19px !important;
+    height: 19px !important;
+    border-radius: 5px !important;
+    border: 1.5px solid color-mix(in srgb, var(--c-text) 60%, transparent) !important;
+    background: var(--art-tint) !important;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition:
+        background 0.12s,
+        border-color 0.12s;
+}
+#listContainer_datatable label.art-check:hover input {
+    border-color: var(--art-blue) !important;
+}
+#listContainer_datatable label.art-check input:is(:checked, :indeterminate) {
+    background: #336fe0 !important;
+    border-color: #336fe0 !important;
+}
+#listContainer_datatable label.art-check input:checked::after {
+    content: '';
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+}
+#listContainer_datatable label.art-check input:indeterminate::after {
+    content: '';
+    width: 10px;
+    height: 2px;
+    background: white;
+}
+#listContainer :is(button, input, a):focus-visible {
+    outline: 2px solid var(--art-blue);
+    outline-offset: 3px;
+}
+#listContainer_databody .art-direct,
+#listContainer_databody tr .table-data-cell-value > a.inlineAction {
+    margin: 0 4px;
+    width: 70px;
+    padding: 0;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    vertical-align: middle;
+    min-height: 34px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 14px;
+    color: var(--art-blue) !important;
+}
+#listContainer_databody .art-direct {
+    background: var(--art-wash);
+    border-color: transparent;
+}
+#listContainer_databody .art-direct:hover:enabled,
+#listContainer_databody tr .table-data-cell-value > a.inlineAction:hover {
+    background: color-mix(in srgb, var(--art-blue) 21%, var(--c-card));
+}
+#listContainer_databody .art-meter:not([hidden]) {
+    display: block;
+    margin: 6px auto 0;
+    width: min(144px, 100%);
+    accent-color: #477de6;
+}
+#listContainer_databody .art-status {
+    font-size: 12px;
+    line-height: 18px;
+}
+#listContainer #listContainer_nav_batch_bot {
+    padding: 14px 0;
+}
+@media (max-width: 1100px) {
+    #listContainer {
+        overflow-x: auto;
+    }
+    #listContainer_datatable {
+        min-width: 900px;
+    }
+    #art-replays {
+        padding: 12px;
+        gap: 6px;
+    }
+    #art-replays button {
+        padding: 0 9px;
+    }
+}
+@media (forced-colors: active) {
+    #listContainer_datatable label.art-check input {
+        appearance: auto !important;
+    }
+}
