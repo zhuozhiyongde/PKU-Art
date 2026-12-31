@@ -457,3 +457,39 @@ label[for='injectDownloadSwitch']:before {
         transform: scale(0.82);
     }
 }
+
+.cmc-main:fullscreen,
+.cmc-main:fullscreen :is(.cmc-player, .player-content, .cmc-video, video) {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    inset: 0 !important;
+    transform: none !important;
+}
+
+.cmc-main:fullscreen video {
+    object-fit: contain !important;
+}
+
+.cmc-main:fullscreen .control-content.control-fullscreen {
+    position: absolute !important;
+    inset: auto 0 0 !important;
+    width: 100% !important;
+    transform: none !important;
+    z-index: 1000 !important;
+}
+
+.cmc-main:fullscreen :is(.cmc-control, .cmc-progress, .progress-box) {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+.cmc-main:fullscreen .cmc-progress {
+    touch-action: none;
+    cursor: pointer;
+}
+.cmc-main:fullscreen .cmc-progress .progress-play {
+    width: var(--art-position, 0%) !important;
+}
