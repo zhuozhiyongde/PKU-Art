@@ -198,32 +198,198 @@ export function initializeReplayList() {
     else setupQueue();
 }
 function setupQueue() {
+    if (location.origin !== classroom || !location.href.includes('videoList')) return;
     const table = document.querySelector('#listContainer_datatable');
-    if (!table || table.querySelector('.art-direct')) return;
+    if (!table || document.querySelector('#art-replays')) return;
+    const bar = document.createElement('div');
+    bar.id = 'art-replays';
+    bar.innerHTML =
+        '<button>全选本页</button><button>选择全部页</button><button>清空</button><button>批量下载</button><button>暂停</button><button>取消</button><button>重试失败项</button><output aria-live="polite"></output>';
+    const [page, all, clear, start, pause, cancel, retry] = bar.querySelectorAll('button');
+    const info = bar.querySelector('output');
+    const selected = new Map();
+    const failures = [];
+    const course =
+        document.querySelector('#courseMenu_link,#courseName')?.textContent.trim() ||
+        document.title.split('–').pop().trim() ||
+        '课堂实录';
+    let busy = false;
+    let paused = false;
+    let control;
+    let resume;
     const rows = replayRows(document, location.href);
-    const course = document.querySelector('#courseMenu_link,#courseName')?.textContent.trim() || document.title;
-    for (const item of rows) attachDownload(item, download);
-    let active;
-    async function download(item) {
-        if (active) {
-            if (active.item === item) active.controller.abort();
-            return;
+    table.before(bar);
+
+    const master = document.createElement('input');
+    master.type = 'checkbox';
+    master.setAttribute('aria-label', '选择本页全部回放');
+    const headerLabel = document.createElement('label');
+    headerLabel.className = 'art-check';
+    headerLabel.append(master);
+    headerLabel.onclick = (event) => event.stopPropagation();
+    table.querySelector('thead th')?.prepend(headerLabel);
+    master.onchange = () => {
+        for (const item of rows) {
+            if (master.checked) selected.set(item.url, item);
+            else selected.delete(item.url);
         }
-        const controller = new AbortController();
-        active = { item, controller };
-        for (const entry of rows) entry.direct.disabled = entry !== item;
-        item.direct.textContent = '取消';
-        item.name = course + '_' + item.title;
-        item.display('加载中');
-        try {
-            await runReplay(item, controller.signal, item.display);
-            item.display('已提交');
-        } catch {
-            item.display(controller.signal.aborted ? '已取消' : '失败');
-        } finally {
-            active = null;
-            item.direct.textContent = '下载';
-            for (const entry of rows) entry.direct.disabled = false;
+        update();
+    };
+    function update() {
+        const count = rows.filter((item) => selected.has(item.url)).length;
+        master.checked = count > 0 && count === rows.length;
+        master.indeterminate = count > 0 && count < rows.length;
+        master.disabled = busy || !rows.length;
+        for (const item of rows) {
+            item.box.checked = selected.has(item.url);
+            item.box.disabled = busy;
+            item.direct.disabled = busy;
         }
+        for (const btn of [page, all, clear, start, retry]) btn.disabled = busy;
+        start.disabled = busy || !selected.size;
+        start.textContent = '批量下载 (' + selected.size + ')';
+        retry.hidden = !failures.length;
+        pause.hidden = cancel.hidden = !busy;
+        pause.textContent = paused ? '继续' : '暂停';
     }
+    for (const item of rows) {
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.className = 'art-pick';
+        box.setAttribute('aria-label', '选择 ' + item.title);
+        item.box = box;
+        box.onclick = (event) => event.stopPropagation();
+        box.onchange = () => {
+            if (box.checked) selected.set(item.url, item);
+            else selected.delete(item.url);
+            update();
+        };
+        const label = document.createElement('label');
+        label.className = 'art-check';
+        label.append(box);
+        item.row.cells[0].prepend(label);
+        attachDownload(item, (entry) => run([entry]));
+    }
+    for (const btn of bar.querySelectorAll('button')) btn.type = 'button';
+    page.onclick = () => {
+        rows.forEach((item) => selected.set(item.url, item));
+        update();
+    };
+    clear.onclick = () => {
+        selected.clear();
+        info.textContent = '';
+        update();
+    };
+    all.onclick = async () => {
+        rows.forEach((item) => selected.set(item.url, item));
+        busy = true;
+        control = new AbortController();
+        update();
+        pause.hidden = true;
+        const visited = new Set([location.href]);
+        let doc = document;
+        let base = location.href;
+        try {
+            for (;;) {
+                const links = doc.querySelectorAll(
+                    '#listContainer a[href],.paging a[href],.pagingprefs a[href],a[href*="pageIndex"],a[href*="startIndex"]',
+                );
+                const urls = [...links]
+                    .map((a) => a.getAttribute('href'))
+                    .filter((h) => h && !/^(#|javascript:)/i.test(h))
+                    .map((h) => new URL(h, base))
+                    .filter(
+                        (u) =>
+                            u.origin === classroom &&
+                            u.pathname === location.pathname &&
+                            /(?:pageIndex|startIndex|pageNumber|[?&]page=|listContainer_page)/i.test(u.search) &&
+                            u.searchParams.get('course_id') === new URL(location.href).searchParams.get('course_id'),
+                    );
+                const next = urls.find((u) => !visited.has(u.href));
+                if (!next) {
+                    if (!urls.length && visited.size === 1) info.textContent = '已选本页，未识别到其他分页链接';
+                    else info.textContent = '已读取 ' + visited.size + ' 页';
+                    break;
+                }
+                if (visited.size >= 100) throw Error('达到 100 页读取上限');
+                base = next.href;
+                visited.add(base);
+                info.textContent = '正在读取第 ' + visited.size + ' 页';
+                const response = await fetch(base, { signal: control.signal });
+                if (!response.ok || new URL(response.url || base).origin !== classroom) throw Error('分页请求失败');
+                doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+                const entries = replayRows(doc, base);
+                if (!entries.length) throw Error('未识别到下一页回放');
+                for (const item of entries)
+                    if (!selected.has(item.url)) selected.set(item.url, { title: item.title, url: item.url });
+            }
+        } catch (err) {
+            info.textContent = control.signal.aborted ? '已停止读取' : '分页读取失败，请检查网络及登录状态';
+        } finally {
+            busy = false;
+            update();
+        }
+    };
+    pause.onclick = () => {
+        paused = !paused;
+        if (!paused) resume?.();
+        update();
+        if (paused) pause.textContent = '继续（当前项完成后暂停）';
+    };
+    cancel.onclick = () => {
+        control.abort();
+        resume?.();
+    };
+    async function run(items) {
+        busy = true;
+        control = new AbortController();
+        failures.length = 0;
+        update();
+        let done = 0;
+        const used = new Map();
+        for (const item of items.sort((a, b) => a.title.localeCompare(b.title, 'zh', { numeric: true }))) {
+            if (paused && !control.signal.aborted)
+                await new Promise((resolve) => {
+                    resume = resolve;
+                });
+            if (control.signal.aborted) break;
+            const title = course + '_' + item.title;
+            const number = (used.get(title) || 0) + 1;
+            used.set(title, number);
+            item.name = number === 1 ? title : title + '_' + number;
+            const status = (stage) => {
+                info.textContent = done + failures.length + 1 + '/' + items.length + ' · ' + item.title + ' · ' + stage;
+            };
+            status('加载中');
+            try {
+                item.display?.('加载中');
+                await runReplay(item, control.signal, (stage) => {
+                    status(stage);
+                    item.display?.(stage);
+                });
+                item.display?.('已提交');
+                done++;
+                selected.delete(item.url);
+            } catch (err) {
+                item.display?.(control.signal.aborted ? '已取消' : '失败');
+                if (control.signal.aborted) break;
+                failures.push(item);
+                item.error = '请检查网络及播放权限';
+            }
+            update();
+        }
+        busy = paused = false;
+        info.textContent =
+            (control.signal.aborted ? '已取消，' : '') +
+            '已提交 ' +
+            done +
+            ' 项，失败 ' +
+            failures.length +
+            (failures.length ? ' · ' + failures[0].title + ' ' + failures[0].error : '');
+        update();
+    }
+    start.onclick = () => run([...selected.values()]);
+    retry.onclick = () => run([...failures]);
+    if (!rows.length) info.textContent = '未识别到可用的回放链接';
+    update();
 }

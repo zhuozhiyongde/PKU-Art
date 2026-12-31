@@ -193,3 +193,38 @@
     display: block;
     font-size: 12px;
 }
+
+#art-replays {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    color: var(--c-text);
+}
+#art-replays button {
+    background: var(--c-card);
+    color: var(--c-text);
+    border: 1px solid var(--c-border);
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#art-replays button:nth-child(4) {
+    background: #2059a7;
+    color: white;
+}
+#art-replays button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+#art-replays output {
+    overflow-wrap: anywhere;
+}
+.art-check input {
+    margin: 0 10px;
+    accent-color: var(--c-primary);
+}
+#art-replays [hidden] {
+    display: none !important;
+}
