@@ -1,3 +1,4 @@
+import { listenForReplay } from './courseReplay.js';
 import { downloadIcon, linkIcon, refreshIcon, closeIcon, validIcon, invalidIcon } from './icon.js';
 
 /**
@@ -680,6 +681,7 @@ async function initializeDirectDownload() {
     let lecturerName = '';
     let fileName = '';
     let isHls = false;
+    listenForReplay(() => ({ url: downloadUrl, name: fileName, hls: isHls }), downloadHlsVideo, sanitizeFileName);
 
     const JWT_STORAGE_KEY = 'PKU_ART_DIRECT_DOWNLOAD_JWT';
     const RELOAD_ATTEMPTS_KEY = 'PKU_ART_DIRECT_DOWNLOAD_RELOAD_ATTEMPTS';

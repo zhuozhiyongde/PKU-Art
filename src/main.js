@@ -1,3 +1,4 @@
+import { initializeReplayList } from './courseReplay.js';
 import applyStylesForCurrentPage from './style.js';
 import { initializeThemeManager, initializeThemeToggleButton } from './theme.js';
 import {
@@ -27,6 +28,7 @@ ensureSidebarVisible();
 overrideSiteIcons();
 removeCourseSerialNumbers();
 initializeDirectDownload();
+initializeReplayList();
 redirectGlobalMoreLink();
 enableDirectOpenLinks();
 manageElectiveCourseQueryForm();
